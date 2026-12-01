@@ -85,7 +85,8 @@ def compile_files_21(data_dir=None):
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5), layout='constrained')
     axes[0].bar(compiled.index.astype(str), compiled.to_numpy(), color='#3b6ea5')
-    axes[0].set(title='Files on the compilation path', xlabel='.tex files compiled per version', ylabel='Versions')
+    axes[0].set(title='Files on the inferred compilation path',
+                xlabel='.tex files on the path per version', ylabel='Versions')
     data.annotate(axes[0], len(tex))
     axes[1].bar(redundant.index.astype(str), redundant.to_numpy(), color='#c07a2c')
     axes[1].set(title='Redundant files left out', xlabel='Redundant .tex files per version', ylabel='Versions')
